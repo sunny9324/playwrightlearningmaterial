@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comprehensive 10-lesson Playwright Learning Portal for SDETs. Master Playwright with production-grade TypeScript code examples and 150+ interview questions.">
+  <title>Playwright Learning Portal — SDET Interview Mastery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+  <div class="app-shell" id="app">
+
+    <!-- ===== Mobile Sidebar Overlay ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== Sidebar Navigation ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🚀</span>
+        <h1>AutoFramework<br>Learning Portal</h1>
+        <div class="brand-tagline">SDET Interview Mastery</div>
+      </div>
+
+      <!-- Progress Summary -->
+      <div class="sidebar-progress">
+        <div class="progress-stat">
+          <span>Syllabus Progress</span>
+          <span class="stat-value" id="syllabusProgressVal">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="syllabusProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-stat">
+          <span>Q&amp;A Mastered</span>
+          <span class="stat-value" id="qaProgressVal">0 / 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="qaProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navigation List (dynamically populated) -->
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Lesson Navigation">
+        <!-- Sections and lesson items injected by app.js -->
+      </nav>
+    </aside>
+
+    <!-- ===== Main Content ===== -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar menu">☰</button>
+          <div class="search-container" id="searchContainer">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search lessons, questions..."
+              autocomplete="off"
+              aria-label="Search lessons and interview questions"
+            >
+            <div class="search-results-overlay" id="searchResults"></div>
+          </div>
+        </div>
+        <div class="top-bar-stats">
+          <div class="stat-pill">
+            📘 Lessons: <span class="stat-number" id="statLessonsAvailable">0</span>
+          </div>
+          <div class="stat-pill">
+            ✅ Mastered: <span class="stat-number" id="statMastered">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Container (populated by app.js) -->
+      <div class="content-container" id="contentContainer">
+
+        <!-- Welcome Screen (shown initially) -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🎓</div>
+          <h2>Welcome, Future Senior SDET</h2>
+          <p>
+            Master Playwright through 10 expert-crafted lessons, 
+            production-grade TypeScript code examples, and 150+ real interview questions.
+            Select a lesson from the sidebar to begin your journey.
+          </p>
+          <button class="start-btn" id="startBtn">Start Lesson 1 →</button>
+        </div>
+
+        <!-- Lesson View (hidden initially, populated dynamically) -->
+        <div id="lessonView" class="hidden">
+
+          <!-- Lesson Header -->
+          <div class="lesson-header" id="lessonHeader">
+            <!-- Dynamically filled -->
+          </div>
+
+          <!-- Objectives Card -->
+          <div class="objectives-card" id="objectivesCard">
+            <h3>🎯 Learning Objectives</h3>
+            <ul class="objectives-list" id="objectivesList"></ul>
+          </div>
+
+          <!-- Section Tabs (quick nav for lesson sections) -->
+          <div class="section-tabs" id="sectionTabs">
+            <!-- Tabs injected by app.js -->
+          </div>
+
+          <!-- Lesson Sections -->
+          <div id="lessonSections">
+            <!-- Sections injected by app.js -->
+          </div>
+
+          <!-- Memory Hook -->
+          <div class="memory-hook" id="memoryHook">
+            <!-- Injected by app.js -->
+          </div>
+
+          <!-- Interview Questions -->
+          <div class="interview-section" id="interviewSection">
+            <div class="interview-section-header">
+              <h3>💼 Interview Mastery</h3>
+              <div class="interview-progress">
+                <svg class="progress-ring" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--bg-elevated)" stroke-width="3"></circle>
+                  <circle id="interviewRing" cx="18" cy="18" r="15.5" fill="none" stroke="var(--accent-success)" stroke-width="3"
+                    stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round"
+                    transform="rotate(-90 18 18)" style="transition: stroke-dashoffset 0.6s ease"></circle>
+                </svg>
+                <span id="interviewProgressText">0 / 0 mastered</span>
+              </div>
+            </div>
+            <div class="interview-filters" id="interviewFilters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="basic">🟢 Basic</button>
+              <button class="filter-btn" data-filter="intermediate">🟡 Intermediate</button>
+              <button class="filter-btn" data-filter="advanced">🔴 Advanced</button>
+            </div>
+            <div class="question-list" id="questionList">
+              <!-- Question accordions injected by app.js -->
+            </div>
+          </div>
+
+        </div><!-- /lessonView -->
+
+      </div><!-- /contentContainer -->
+
+    </main>
+
+  </div><!-- /app-shell -->
+
+  <!-- Scripts: Prism.js for syntax highlighting, data, then app logic -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
